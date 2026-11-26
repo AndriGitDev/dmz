@@ -4,7 +4,7 @@ Active direction: [open-source extension](community-project.md), 31 October 2026
 
 ## Product and availability
 
-dmz is the free, open-source Chromium extension from Kastro, licensed under GPL-3.0-only. Local use requires no dmz account. Basic and separately packaged trained alpha builds support selected text submissions on supported AI sites, with different coverage. Neither is claimed as a general store release. External model/data rights and independent detector validation remain separate from source licensing.
+dmz is the free, open-source Chromium extension from Garmur, licensed under GPL-3.0-only. Local use requires no dmz account. Basic and separately packaged trained alpha builds support selected text submissions on supported AI sites, with different coverage. Neither is claimed as a general store release. External model/data rights and independent detector validation remain separate from source licensing.
 
 ## Current flow
 

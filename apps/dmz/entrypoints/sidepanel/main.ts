@@ -1,5 +1,13 @@
 import './style.css';
 import { trainedScanner } from '../../utils/scanner';
+import { PUBLISHER } from '../../utils/publisher';
+import { garmurBylineIs } from '../../utils/garmur-byline';
+
+// Publisher by-line: drawn artwork from the Garmur brand pack; the HTML text is the fallback.
+const publisherLink = document.querySelector<HTMLAnchorElement>('#publisher')!;
+publisherLink.href = PUBLISHER.url;
+publisherLink.setAttribute('aria-label', PUBLISHER.byline.is);
+publisherLink.innerHTML = garmurBylineIs();
 if (trainedScanner) {
   const note = document.createElement('p'); note.className = 'hint';
   note.textContent = 'Þessi tilraunaútgáfa inniheldur þjálfaðan nafnagreinir. Vinnslan er í hléi þegar DMZ er í hléi. Vinnsla fer fram á tækinu og getur tekið nokkrar sekúndur. Ef nafnagreinir bregst er sent með grunnmöskun og viðvörun; nöfn geta farið ómöskuð. Óháð gæðaprófun er ólokin.';

@@ -1,6 +1,6 @@
 # dmz
 
-dmz is a free, open-source **Chromium extension** by Kastro, licensed under [GPL-3.0-only](LICENSE). It attempts to mask selected direct identifiers in supported AI-site text submissions and restores unchanged known markers locally. The bilingual website lives in [dmz-web](https://github.com/AndriGitDev/dmz-web).
+dmz is a free, open-source **Chromium extension** by Garmur, licensed under [GPL-3.0-only](LICENSE). It attempts to mask selected direct identifiers in supported AI-site text submissions and restores unchanged known markers locally. The bilingual website lives in [dmz-web](https://github.com/AndriGitDev/dmz-web).
 
 Detection, masking and restoration run on device. Original values and per-tab mappings are not sent to dmz servers. The host website can already see the original draft in its composer before masking. Detection can miss identifiers; failures warn and continue submission, and attachments are sent unchanged. **Use fabricated data when testing this alpha.** Source availability does not establish independent detector quality or suitability for confidential information.
 
