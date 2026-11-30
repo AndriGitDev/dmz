@@ -20,6 +20,6 @@ Use `/vidbot/` or `/en/extension/`. Download, extract and open START-HERE.html. 
 
 The first scan can take several seconds. Failures warn and continue; attachments are sent unchanged. The host AI page can see the original composer draft before masking. Reset/reload/close loses previous mappings; uninstalling does not recall content already sent. This public alpha is for fabricated-data testing, not approval for confidential material.
 
-Independent quality acceptance, supervised live-site evidence for the selected build and final store/legal/privacy claims remain separate. Preserve the research targets and all regression gates. Source publication follows the readiness checklist; optional Kastro assistance never gates the free test download.
+Independent quality acceptance, supervised live-site evidence for the selected build and final store/legal/privacy claims remain separate. Preserve the research targets and all regression gates. Source publication follows the readiness checklist; optional Garmur assistance never gates the free test download.
 
 Alpha 3 adds active-tab temporary pause. Include `npm run test:pause` in verification alongside existing browser/scanner suites. The initial rename/test publication remains versioned as Alpha 2 and must remain available for existing links.

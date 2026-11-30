@@ -1,6 +1,6 @@
 # Security
 
-Report vulnerabilities privately to **andri@kastro.is**. Include the affected version or source commit, impact and minimal reproduction using fabricated data. Never include real prompts, personal data, credentials or customer logs. Do not disclose an unfixed vulnerability in a public issue. No response deadline or supported-version guarantee is promised.
+Report vulnerabilities privately to **security@garmur.is** ([Garmur security](https://garmur.is/en/security)). Include the affected version or source commit, impact and minimal reproduction using fabricated data. Never include real prompts, personal data, credentials or customer logs. Do not disclose an unfixed vulnerability in a public issue. No response deadline or supported-version guarantee is promised.
 
 dmz is alpha software. Detection is incomplete, failures warn and continue sending, attachments remain unchanged, and the host website can see the original draft before masking. Source availability is not proof of safety.
 
