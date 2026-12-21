@@ -1,13 +1,36 @@
 import base64
 import hashlib
+from html.parser import HTMLParser
 import json
 from pathlib import Path
-import re
 from tempfile import TemporaryDirectory
 import unittest
 import zipfile
 
 from entity_review import prepare, package_reviewer, sha
+
+
+class EditorMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.blocks = []
+        self.tags = []
+        self.active = None
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append(tag)
+        if tag in ('script', 'style'):
+            self.active = (tag, attrs, [])
+
+    def handle_data(self, data):
+        if self.active is not None:
+            self.active[2].append(data)
+
+    def handle_endtag(self, tag):
+        if self.active is not None and tag == self.active[0]:
+            name, attrs, chunks = self.active
+            self.blocks.append((name, attrs, ''.join(chunks)))
+            self.active = None
 
 
 class ReviewEditorTests(unittest.TestCase):
@@ -26,14 +49,23 @@ class ReviewEditorTests(unittest.TestCase):
                 self.assertEqual(report['editor_sha256'],metadata['editor_sha256'])
                 self.assertNotIn('reviewer-b.jsonl',bundle.namelist())
                 self.assertNotIn('adjudication.jsonl',bundle.namelist())
-                payload=json.loads(re.search(r'<script id="packet" type="application/json">(.*?)</script>',html,re.S).group(1))
+                markup = EditorMarkup()
+                markup.feed(html)
+                markup.close()
+                self.assertIsNone(markup.active)
+                self.assertNotIn('img', markup.tags)
+                self.assertEqual([(name, attrs) for name, attrs, _ in markup.blocks], [
+                    ('style', []),
+                    ('script', [('id', 'packet'), ('type', 'application/json')]),
+                    ('script', []),
+                ])
+                style, packet_json, script = (block[2] for block in markup.blocks)
+                payload = json.loads(packet_json)
                 self.assertEqual(payload['texts']['excerpt-0001'],text)
                 self.assertNotIn('<img src=',html)
                 self.assertNotIn(str(root),html)
                 self.assertEqual(payload['slot'],'a')
                 self.assertIsNone(json.loads(payload['form_jsonl'])['entities'])
-                script=re.search(r'<script>(.*?)</script>',html,re.S).group(1)
-                style=re.search(r'<style>(.*?)</style>',html,re.S).group(1)
                 for kind,content in [('script',script),('style',style)]:
                     digest=base64.b64encode(hashlib.sha256(content.encode()).digest()).decode()
                     self.assertIn(f"{kind}-src 'sha256-{digest}'",html)

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import tempfile
 import time
@@ -90,10 +91,11 @@ def main():
               'seconds': time.monotonic() - began, 'candidate_failures': failures, 'rule_counts': rules,
               'quality_secret_only': score(secret_only, ['secret']), 'independent_validation': False,
               'network': 'native stdin scan; no verification or diagnostics enabled; synthetic inputs only'}
-    with out.open('x') as f:
+    # Keep report details in an exclusively created, owner-readable file.
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    with os.fdopen(os.open(out, flags, 0o600), 'w', encoding='utf-8') as f:
         json.dump(result, f, indent=2)
-    print(json.dumps({'excerpts': len(records), 'candidate_failures': failures, 'seconds': result['seconds'],
-                      'secret_quality': result['quality_secret_only']['overall']}))
+    print(json.dumps({'status': 'complete', 'excerpts': len(records)}))
 
 
 if __name__ == '__main__':
