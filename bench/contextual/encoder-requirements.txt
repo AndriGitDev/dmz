@@ -1,4 +1,4 @@
 # Install torch from https://download.pytorch.org/whl/cpu separately for CPU runs.
 torch==2.10.0
-transformers==5.10.0
-safetensors==0.6.2
+transformers==5.25.0
+safetensors==0.8.0
